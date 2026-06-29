@@ -1,0 +1,7 @@
+n_perm: 200
+n_boot: 2000
+fdr_alpha: 0.05
+block_len: 20
+classifier: logistic
+svm_C: 1.0
+max_dichotomies: 200

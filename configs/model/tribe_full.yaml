@@ -1,0 +1,11 @@
+# Matches the published TRIBE head (d=1024, 8 layers). Needs a GPU + real features.
+name: tribe_full
+d_model: 1024
+n_layers: 8
+n_heads: 8
+d_ff: 4096
+dropout: 0.1
+n_parcels: 1000
+n_subjects: 4
+modality_dropout: 0.2
+max_time: 512

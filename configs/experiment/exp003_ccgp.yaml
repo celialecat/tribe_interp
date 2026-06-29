@@ -1,0 +1,11 @@
+# @package _global_
+# Example experiment override: stronger permutation test for the flagship CCGP.
+defaults:
+  - override /data: synthetic
+  - override /stats: default
+data:
+  n_factors: 3
+  n_features: 64
+stats:
+  n_perm: 500
+  max_dichotomies: 200

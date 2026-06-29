@@ -1,0 +1,6 @@
+# @package _global_
+defaults:
+  - override /data: synthetic
+data:
+  n_features: 128
+  n_trials_per_condition: 80

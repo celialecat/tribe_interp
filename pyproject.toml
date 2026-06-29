@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tribe_interp"
+version = "0.1.0"
+description = "A virtual-laboratory framework using the TRIBE trimodal brain encoder to test computational theories of the human cortex."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "tribe_interp contributors" }]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "scikit-learn>=1.3",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+    "hydra-core>=1.3",
+    "omegaconf>=2.3",
+    "tqdm>=4.65",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+torch = ["torch>=2.1"]
+interp = ["nnsight>=0.2"]
+features = ["transformers>=4.40", "torchaudio", "torchvision"]
+viz = ["plotly>=5.18", "seaborn>=0.13"]
+tracking = ["wandb>=0.16"]
+topology = ["ripser>=0.6", "persim>=0.3"]
+dev = ["pytest>=7.4", "pytest-cov>=4.1", "ruff>=0.4", "mypy>=1.8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]

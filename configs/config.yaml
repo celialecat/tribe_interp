@@ -1,0 +1,17 @@
+# Root Hydra config. Override on the CLI, e.g.:
+#   python experiments/exp003_ccgp/run.py data.n_factors=4 stats.n_perm=500
+defaults:
+  - data: synthetic
+  - model: tribe_small
+  - stats: default
+  - _self_
+
+seed: 0
+results_root: results
+device: cpu
+
+hydra:
+  run:
+    dir: ${results_root}/${hydra:job.name}/${now:%Y-%m-%d_%H-%M-%S}
+  job:
+    chdir: false

@@ -1,0 +1,10 @@
+name: tribe_small
+d_model: 256
+n_layers: 4
+n_heads: 4
+d_ff: 1024
+dropout: 0.1
+n_parcels: 1000
+n_subjects: 4
+modality_dropout: 0.2
+max_time: 64

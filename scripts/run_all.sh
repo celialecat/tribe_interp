@@ -4,7 +4,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 for exp in exp001_baseline exp002_geometry exp003_ccgp exp004_mixed_selectivity \
-           exp005_multimodal exp006_predictive_coding exp007_ablation; do
+           exp005_multimodal exp006_predictive_coding exp007_ablation \
+           exp008_backend_compare; do
   echo "=================  $exp  ================="
   python "experiments/$exp/run.py" "$@"
 done

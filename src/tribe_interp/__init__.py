@@ -18,3 +18,24 @@ P_FUS = "P_fus"  # residual stream of the TRIBE fusion transformer
 P_BOLD = "P_bold"  # predicted BOLD over 1000 Schaefer parcels
 
 REPRESENTATION_POPULATIONS = (P_ENC, P_FUS, P_BOLD)
+
+# Generic backend interface (TRIBE is the first of many brain-encoder backends).
+from .backends import (  # noqa: E402
+    BrainEncoderBackend,
+    RepresentationBundle,
+    available_backends,
+    get_backend,
+    list_backends,
+)
+
+__all__ = [
+    "P_ENC",
+    "P_FUS",
+    "P_BOLD",
+    "REPRESENTATION_POPULATIONS",
+    "BrainEncoderBackend",
+    "RepresentationBundle",
+    "get_backend",
+    "list_backends",
+    "available_backends",
+]

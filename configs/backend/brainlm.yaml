@@ -1,0 +1,5 @@
+# Roadmap backend (not yet runnable). Declared so configs/experiments are written
+# against the generic interface, not TRIBE specifics.
+name: brainlm
+objective: masked_reconstruction
+populations: [P_enc, P_latent, P_bold]

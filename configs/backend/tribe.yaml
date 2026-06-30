@@ -1,0 +1,8 @@
+# Backend selection: which brain-encoder to analyse. TRIBE is the first backend;
+# others (brainlm, mindeye, mirage, neuroformer, fmri_lm) are roadmap stubs that
+# share the same generic interface (src/tribe_interp/backends/).
+name: tribe                 # registry key -> get_backend(name)
+objective: multimodal_predictive
+regime: factorized          # synthetic geometry: 'factorized' (high CCGP) | 'mixed' (high SD)
+n_parcels: 200
+populations: [P_enc, P_fus, P_bold]

@@ -81,6 +81,7 @@ tribe_interp/
   papers/                    # article outline + figures
   configs/                   # Hydra configs (data / model / stats / experiment)
   src/tribe_interp/
+    backends/                # GENERIC brain-encoder interface (TRIBE + roadmap stubs)
     datasets/                # synthetic data with KNOWN geometry + CNeuroMod hooks
     models/                  # faithful TRIBE head (torch, optional)
     tribe/                   # training loop, glue
@@ -93,7 +94,7 @@ tribe_interp/
     interpretability/        # linear probes
     statistics/              # block-permutation, FDR, bootstrap (BOLD-aware)
     visualization/           # publication plots
-  experiments/               # exp001..exp007, each independent & Hydra-driven
+  experiments/               # exp001..exp008, each independent & Hydra-driven
   tests/                     # pytest (toolbox validated on ground-truth synthetic data)
   scripts/                   # run_all.sh
   results/                   # auto-generated outputs (gitignored)
@@ -101,7 +102,7 @@ tribe_interp/
 
 ## Implemented now
 
-- **Scientific toolbox** (fully unit-tested, 25 tests): dimensionality
+- **Scientific toolbox** (fully unit-tested, 32 tests): dimensionality
   (`participation_ratio`, `powerlaw_exponent`, `twonn_intrinsic_dimension`),
   similarity (`rsa`, `cka_linear`), subspaces (`principal_angles`),
   **abstraction** (`ccgp`, `shattering_dimensionality`, `abstraction_geometry`),
@@ -116,7 +117,23 @@ tribe_interp/
   reference training loop.
 - **Synthetic data with known geometry** (`datasets/synthetic.py`): factorized
   (high CCGP) vs non-linear-mixed (high SD) generators → ground truth for tests.
-- **7 runnable experiments** (`exp001`..`exp007`) producing figures/tables/stats.
+- **8 runnable experiments** (`exp001`..`exp008`) producing figures/tables/stats.
+
+## Not TRIBE-specific: a multi-backend platform
+
+Every brain-encoding model is wrapped as a `BrainEncoderBackend` exposing its
+representations as a standard `RepresentationBundle` (named populations, e.g.
+`P_enc`/`P_fus`/`P_bold`), so the scientific toolbox runs uniformly across models.
+TRIBE is the **first** backend; BrainLM / MindEye / MIRAGE / Neuroformer / fMRI-LM
+are registered as roadmap stubs spanning **different normative objectives** — the
+substrate for the inverse-normative programme (Dossier 3, Partie VI.6). Swap models
+with a single Hydra override:
+
+```bash
+python experiments/exp008_backend_compare/run.py backend=tribe backend.regime=mixed
+```
+
+See `docs/notes/architecture_generique.md` and `src/tribe_interp/backends/`.
 
 ## Next (data integration)
 

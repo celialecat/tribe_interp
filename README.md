@@ -92,9 +92,9 @@ tribe_interp/
     manifolds/               # Procrustes manifold alignment
     causal/                  # representation-level ablation (zero/mean/resample)
     interpretability/        # linear probes
-    statistics/              # block-permutation, FDR, bootstrap (BOLD-aware)
+    statistics/              # block-permutation, FDR, bootstrap, noise ceiling, effect sizes
     visualization/           # publication plots
-  experiments/               # exp001..exp008, each independent & Hydra-driven
+  experiments/               # exp001..exp009, each independent & Hydra-driven
   tests/                     # pytest (toolbox validated on ground-truth synthetic data)
   scripts/                   # run_all.sh
   results/                   # auto-generated outputs (gitignored)
@@ -102,7 +102,7 @@ tribe_interp/
 
 ## Implemented now
 
-- **Scientific toolbox** (fully unit-tested, 32 tests): dimensionality
+- **Scientific toolbox** (fully unit-tested, 37 tests, ruff-clean, CI on 3.10/3.12): dimensionality
   (`participation_ratio`, `powerlaw_exponent`, `twonn_intrinsic_dimension`),
   similarity (`rsa`, `cka_linear`), subspaces (`principal_angles`),
   **abstraction** (`ccgp`, `shattering_dimensionality`, `abstraction_geometry`),
@@ -110,14 +110,19 @@ tribe_interp/
   (`additivity_residual`, `redundancy_synergy_index`, `shared_subspace_cca`),
   **manifolds** (`manifold_alignment`), **causal** (`ablate_dimensions`,
   `ablation_effect`), **statistics** (`block_permutation_pvalue`, `fdr_bh`,
-  `bootstrap_ci`).
+  `bootstrap_ci`, `noise_ceiling_repeats`/`_splithalf` + `normalize_by_ceiling`,
+  `cohens_d_paired`). Linear decoders standardise features inside CV folds
+  (no leakage), as required for high-dimensional activations.
 - **Faithful TRIBE head** (`models/tribe_model.py`): 3 frozen-feature
   projections + modality tokens + temporal transformer + subject-conditioned
   readout, with activation-cache hooks for `P_fus`, modality dropout, and a
   reference training loop.
 - **Synthetic data with known geometry** (`datasets/synthetic.py`): factorized
   (high CCGP) vs non-linear-mixed (high SD) generators → ground truth for tests.
-- **8 runnable experiments** (`exp001`..`exp008`) producing figures/tables/stats.
+- **9 runnable experiments** (`exp001`..`exp009`) producing figures/tables/stats.
+  `exp009_method_validation` *quantitatively proves* the metrics recover known
+  ground-truth geometry (CCGP/SD double dissociation) with bootstrap CIs — the
+  "does the pipeline work?" check a reviewer asks for first.
 
 ## Not TRIBE-specific: a multi-backend platform
 

@@ -10,7 +10,9 @@ from __future__ import annotations
 
 import numpy as np
 from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import cross_val_score
+from sklearn.model_selection import StratifiedKFold, cross_val_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 
 ArrayLike = np.ndarray
 
@@ -30,8 +32,9 @@ def linear_probe(
     """
     X = np.asarray(X, dtype=float)
     y = np.asarray(y)
-    clf = LogisticRegression(C=C, max_iter=2000)
-    acc = float(np.mean(cross_val_score(clf, X, y, cv=n_splits, scoring="balanced_accuracy")))
+    clf = make_pipeline(StandardScaler(), LogisticRegression(C=C, max_iter=2000))
+    cv = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=seed)
+    acc = float(np.mean(cross_val_score(clf, X, y, cv=cv, scoring="balanced_accuracy")))
     out = {"accuracy": acc}
     if n_perm > 0:
         rng = np.random.default_rng(seed)
@@ -39,7 +42,7 @@ def linear_probe(
         for i in range(n_perm):
             yp = rng.permutation(y)
             null[i] = float(
-                np.mean(cross_val_score(clf, X, yp, cv=n_splits, scoring="balanced_accuracy"))
+                np.mean(cross_val_score(clf, X, yp, cv=cv, scoring="balanced_accuracy"))
             )
         out["p_value"] = float((np.sum(null >= acc) + 1) / (n_perm + 1))
         out["null_mean"] = float(np.mean(null))

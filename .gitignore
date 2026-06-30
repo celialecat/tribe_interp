@@ -22,8 +22,9 @@ outputs/
 multirun/
 wandb/
 
-# Data & checkpoints (large, not versioned)
-data/
+# Data & checkpoints (large, not versioned).
+# Anchored to repo root so it does NOT swallow configs/data/ (Hydra config group).
+/data/
 *.ckpt
 *.pt
 *.npy

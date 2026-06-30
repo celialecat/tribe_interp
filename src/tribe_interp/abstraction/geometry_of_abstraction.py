@@ -35,17 +35,29 @@ from dataclasses import dataclass
 
 import numpy as np
 from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 from sklearn.svm import LinearSVC
 
 ArrayLike = np.ndarray
 
 
 def _make_classifier(kind: str, C: float):
+    """Linear decoder with per-feature standardisation.
+
+    Standardisation matters for high-dimensional neural/model activations: the
+    L2 penalty of logistic/SVC is scale-sensitive, so features with larger
+    variance would otherwise dominate the decision boundary and inflate
+    cross-condition performance artefactually. The scaler is fit on the training
+    fold only (inside the pipeline), preventing leakage from test conditions.
+    """
     if kind == "logistic":
-        return LogisticRegression(C=C, max_iter=2000)
-    if kind == "svm":
-        return LinearSVC(C=C, dual="auto", max_iter=5000)
-    raise ValueError(f"unknown classifier: {kind}")
+        clf = LogisticRegression(C=C, max_iter=2000)
+    elif kind == "svm":
+        clf = LinearSVC(C=C, dual="auto", max_iter=5000)
+    else:
+        raise ValueError(f"unknown classifier: {kind}")
+    return make_pipeline(StandardScaler(), clf)
 
 
 def enumerate_balanced_dichotomies(n_conditions: int) -> list[np.ndarray]:

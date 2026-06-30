@@ -139,7 +139,7 @@ def shared_subspace_cca(
     """
     Xa, Xb = np.asarray(Xa, dtype=float), np.asarray(Xb, dtype=float)
     k = min(n_components, Xa.shape[1], Xb.shape[1])
-    cca = CCA(n_components=k)
+    cca = CCA(n_components=k, max_iter=2000)
     Ua, Ub = cca.fit_transform(Xa, Xb)
     corrs = np.array([np.corrcoef(Ua[:, i], Ub[:, i])[0, 1] for i in range(k)])
     return {"canonical_correlations": corrs, "mean": float(np.mean(np.abs(corrs)))}

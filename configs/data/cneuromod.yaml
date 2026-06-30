@@ -1,0 +1,13 @@
+# Real-data config (features must be pre-extracted; see docs/notes).
+name: cneuromod
+features_dir: ${oc.env:CNEUROMOD_FEATURES,/data/cneuromod/features}
+bold_dir: ${oc.env:CNEUROMOD_BOLD,/data/cneuromod/bold}
+n_parcels: 1000
+n_subjects: 4
+parcellation: schaefer1000
+space: MNI152NLin2009cAsym
+tr: 1.49
+modality_dims:
+  text: 3072
+  audio: 1024
+  video: 1408

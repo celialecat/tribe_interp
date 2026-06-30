@@ -1,0 +1,15 @@
+# Synthetic data with controllable geometry (no GPU / no CNeuroMod needed).
+name: synthetic
+n_factors: 3            # -> 2**n_factors balanced conditions
+n_features: 64          # representation dimensionality for geometry generators
+n_trials_per_condition: 50
+noise: 0.4
+# for the full TRIBE pipeline:
+n_time: 400
+window: 20
+n_parcels: 1000
+n_subjects: 4
+modality_dims:
+  text: 3072
+  audio: 1024
+  video: 1408

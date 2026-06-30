@@ -469,6 +469,147 @@ Une question, **cinq études** emboîtées (chacune = un papier potentiel), du s
 
 ---
 
+# PARTIE VI — Réflexion : vers un cadre unifié des théories computationnelles du cortex
+
+> Cette partie ne résume plus la littérature : elle prend position. Elle répond aux cinq questions de réflexion (principe unificateur ; concurrence vs niveaux ; cadre unifié ; prédictions uniques discriminantes ; testabilité réelle par TRIBE vs autres modèles/données) et fait émerger une **nouvelle question fondamentale**. Chaque thèse est étiquetée [DÉMONTRÉ] / [SUGGÉRÉ] / [SPÉCULATIF].
+
+## VI.1 — Existe-t-il un principe computationnel unificateur ? (Q1)
+
+**Thèse.** Oui — un seul principe normatif engendre *comme conséquences géométriques nécessaires* la mixed selectivity, le codage distribué, les manifolds, la géométrie de l'abstraction, la compositionnalité, l'intégration multimodale, la hiérarchie et les fenêtres temporelles :
+
+> **Le cortex apprend un modèle prédictif hiérarchique du flux sensoriel multimodal, et code l'information de façon à maximiser l'information *prédictive* (sur le futur, à travers les modalités) sous contrainte de ressources (bruit, métabolisme, câblage, capacité de lecture linéaire en aval).**
+
+Ce principe est le **goulot d'étranglement prédictif** (*predictive information bottleneck*) : conserver l'information du passé/d'une modalité **utile pour prédire** le futur/les autres modalités, en jeter le reste. Formellement, maximiser `I(représentation ; futur multimodal)` sous une pénalité sur `I(entrée ; représentation)` (capacité) — un objectif de type *rate-distortion / information bottleneck* dont l'efficient coding, le predictive coding et le cerveau bayésien sont des cas particuliers (voir VI.2).
+
+**Pourquoi ce principe engendre chaque phénomène** (chaîne déductive, [SUGGÉRÉ] sauf mention) :
+
+| Phénomène | Conséquence de l'objectif prédictif contraint |
+|-----------|-----------------------------------------------|
+| **Haute dimension / mixed selectivity** | Pour qu'un lecteur **linéaire** (les readouts corticaux, et chez TRIBE le readout BOLD) puisse extraire des fonctions arbitraires du futur, la représentation doit être *expressive* → conjonctions non linéaires, dimension élevée (séparabilité). [DÉMONTRÉ en théorie : Rigotti/Fusi] |
+| **Codage distribué** | Étaler l'information sur de nombreuses unités maximise la capacité sous bruit (un code local sature) → distribution. |
+| **Neural manifolds (basse dim intrinsèque)** | Le **futur prédictible** du monde est de basse dimension intrinsèque (structure latente) ; la représentation utile y est donc confinée → manifold. La tension « basse dim manifold ↔ spectre haute dim » se résout : **rang effectif élevé** (beaucoup de directions lisibles) **mais** géométrie repliée sur une variété de faible dimension intrinsèque — c'est exactement la *manifold capacity* (Chung & Sompolinsky). |
+| **Géométrie de l'abstraction (CCGP)** | Pour **généraliser** la prédiction à des combinaisons jamais vues (un objectif prédictif vorace en données), il faut **factoriser** les variables latentes → format abstrait/parallèle (CCGP élevé). [DÉMONTRÉ en réseaux : Bernardi, Sorscher, Flesch] |
+| **Compositionnalité** | Si le monde est génératif/compositionnel, la factorisation la plus *efficace* (au sens du bottleneck) réutilise des directions primitives → arithmétique vectorielle. |
+| **Intégration multimodale** | Un **objectif prédictif unique** sur plusieurs flux force un **latent partagé** (les modalités se prédisent mutuellement) → sous-espaces partagés + pondération par fiabilité (= la facette bayésienne). |
+| **Hiérarchie** | Prédire à de **multiples échelles** spatio-temporelles est résolu par une **profondeur** de traitement (composition de prédictions) → hiérarchie. |
+| **Fenêtres temporelles** | L'**horizon prédictif** croît avec la profondeur (prédire loin nécessite d'intégrer loin) → fenêtres temporelles croissantes le long du gradient. [SUGGÉRÉ : Hasson, Honey ; lien Successor Representations] |
+
+**Le compromis expressivité ↔ abstraction (la question fondamentale de l'Étape 4) est donc la *signature géométrique* de cet optimum** : expressivité = condition de lisibilité (Marr 2 du « prédire n'importe quoi »), abstraction = condition de généralisation (Marr 2 du « prédire le nouveau »). Les deux sont les **coordonnées couplées d'une même frontière de Pareto**, pas deux objectifs indépendants. C'est le cœur conceptuel du dossier.
+
+**Antériorité & ancrage.** Bialek & Palmer (information prédictive optimale dans la rétine) ; Tishby (information bottleneck) ; Chung & Sompolinsky (manifold capacity unifiant dimension et classification) ; Sorscher et al. 2022 (géométrie/few-shot reliant abstraction et dimension) ; Richards et al. 2019 (cadre objectif/architecture/règle d'apprentissage). Aucun n'a *cartographié* ce compromis sur le cortex humain entier en naturaliste multimodal — d'où la nouveauté du programme.
+
+## VI.2 — Concurrentes, ou différents niveaux du même phénomène ? (Q2)
+
+**Thèse.** La plupart des « rivalités » sont un **artefact de catégorie** : les théories vivent à des **niveaux d'analyse différents** (Marr 1976 ; décomposition objectif/architecture/règle de Richards et al. 2019). Elles ne se contredisent que rarement *au sein* d'un même niveau.
+
+| Niveau (Marr / Richards) | Question | Théories | Relation |
+|--------------------------|----------|----------|----------|
+| **1 — Computationnel / Objectif** (*pourquoi*) | Qu'optimise le cortex ? | Efficient, Predictive, Bayesian, Active Inference, Successor/Predictive Rep. | **Emboîtées, pas rivales** : efficient = max info/coût ; predictive = max info *prédictive* ; bayesian = représenter le postérieur ; active inference = + action ; successor = horizon temporel. Cas particuliers d'un même principe variationnel (énergie libre / bottleneck prédictif). |
+| **2 — Représentationnel / Format** (*quoi*) | Quelle géométrie ? | High-dim, Mixed selectivity, Abstraction, Manifolds, Sparse/distribué, Compositional | **Mesures différentes d'une même géométrie** : spectre, CCGP, dim intrinsèque, parcimonie ne sont pas des théories rivales mais des *coordonnées* de l'espace géométrique. |
+| **3 — Implémentation / Architecture** (*comment*) | Par où circule l'info ? | Hiérarchie, Communication subspaces, Global Workspace | Décrivent le substrat et le routage. |
+
+**Les rares concurrences *réelles* (intra-niveau), donc les expériences décisives à mener :**
+- **Niveau 2** : *sparse/local* vs *distribué/dense* (statistique d'activité) ; *manifold basse dim* vs *spectre haute dim* (réconcilié par manifold-capacity, mais l'exposant exact reste un test) ; *abstraction* vs *mixed selectivity pur* — **vraie tension testable** : un code purement aléatoirement mixte a CCGP ≈ chance, un code abstrait a CCGP élevé ; le résultat de Bernardi (les deux coexistent) est *non trivial* et c'est précisément ce que le programme cartographie.
+- **Niveau 3** : *Global Workspace* (intégration centralisée par un hub, ignition non linéaire) vs *Communication subspaces* (routage distribué pair-à-pair) — **architectures concurrentes** de l'intégration.
+- **Niveau 1** : *efficient* (décorréler le présent) vs *predictive* (préserver l'info sur le futur) font des prédictions **opposées** sur la réponse aux stimuli prévisibles (amplification vs suppression) — discriminable (VI.4).
+
+**Conclusion Q2.** Concurrence *globale* : non. Complémentarité **inter-niveaux** (un objectif → une géométrie → une architecture) : oui. Concurrences *locales* précises : oui, et ce sont elles qui définissent les expériences cruciales.
+
+## VI.3 — Cadre théorique unifié proposé (Q3)
+
+**« Hypothèse de Géométrie Prédictive » (HGP)** — trois couches articulées par une chaîne causale, organisées le long du gradient cortical :
+
+```
+                         OBJECTIF (niveau 1, "pourquoi")
+   minimiser l'énergie libre prédictive multimodale sous contrainte de ressources
+   = max I(repr ; futur multimodal) - β·I(entrée ; repr)
+                                   │
+                                   ▼  (l'optimum se réalise comme…)
+                         GÉOMÉTRIE (niveau 2, "quoi")
+   un compromis expressivité (dim, mixed selectivity, SD)
+            ↔ abstraction (CCGP, factorisation, compositionnalité)
+   sur une variété de faible dimension intrinsèque mais de rang effectif élevé
+                                   │
+                                   ▼  (réalisé par…)
+                       ARCHITECTURE (niveau 3, "comment")
+   hiérarchie (profondeur = échelles) + fusion multimodale pondérée par fiabilité
+            + communication par sous-espaces (routage)
+                                   │
+                                   ▼  (organisé selon…)
+            L'AXE ORGANISATEUR : le gradient cortical principal (Margulies)
+   unimodal → transmodal ⇔ horizon prédictif court → long, expressivité → abstraction
+```
+
+**Énoncés du cadre HGP (falsifiables) :**
+- **(HGP-1)** Position sur le gradient ⇔ position sur la frontière de Pareto expressivité/abstraction : le transmodal privilégie l'abstraction (CCGP↑) et l'horizon long ; l'unimodal privilégie l'expressivité locale et l'horizon court.
+- **(HGP-2)** L'intégration multimodale est la *force motrice* qui pousse vers l'abstraction (prédire plusieurs flux force un latent partagé factorisé).
+- **(HGP-3)** Les facettes normatives (efficient/predictive/bayesian) ne sont pas à choisir : elles indexent *où sur le gradient* et *sur quelle modalité* domine telle contrainte (efficient en sensoriel précoce ; predictive/bayesian en associatif).
+
+Ce cadre **n'invente pas** une théorie de plus : il **ordonne** les 15 théories comme facettes d'un optimum unique, et fait du **gradient** l'axe le long duquel les facettes se relaient. C'est la contribution conceptuelle revendiquée par le programme.
+
+## VI.4 — Prédictions uniques discriminantes, théorie par théorie (Q4)
+
+Pour *distinguer expérimentalement* chaque théorie des autres, il faut sa signature **que les autres ne prédisent pas**. Table des expériences décisives :
+
+| Théorie | **Prédiction UNIQUE** (discriminante) | Expérience décisive |
+|---------|---------------------------------------|---------------------|
+| Efficient Coding | Le code **se ré-blanchit** quand on change les **statistiques d'entrée** (adaptation à la redondance présente) | Manipuler les statistiques du stimulus → mesurer décorrélation/whitening |
+| Predictive Coding | Réponse **décroît avec la prévisibilité** (suppression d'attente) + unités d'erreur ; *opposé* d'efficient sur stimulus prévisible | Manipuler la prévisibilité (pas seulement la fréquence) → expectation suppression graduée |
+| Bayesian Brain | Représentation explicite de l'**incertitude** ; poids inter-indices **∝ fiabilité** | Dégrader la fiabilité d'un indice → décoder l'incertitude + réallocation optimale des poids |
+| Active Inference | **Action** sélectionnée pour minimiser l'énergie libre attendue (exploration épistémique) | Boucle fermée perception-action ; **impossible sans agent** |
+| Successor / Predictive Rep. | Décodage des **états futurs** à un horizon actualisé ; distorsions type champs de lieu prédictifs ; **gradient d'horizon** | Décoder l'occupation future ; mesurer l'horizon le long de la hiérarchie |
+| High-dim coding | **Exposant de loi de puissance** du spectre lié à la dim du stimulus (≈1, Stringer) | Mesurer α vs dimension du manifold de stimulus |
+| Mixed Selectivity | **Variance d'interaction** non nulle ; SD élevée ; effondrement en essais erronés | ANOVA factorielle (NMSI) ; SD ; corrélation dim ↔ performance |
+| Abstraction geometry | **CCGP élevé + géométrie en parallélogramme** ; *mixed selectivity pur prédit CCGP ≈ chance* → **la paire (CCGP haut, SD haute) est la signature unique** | CCGP + SD conjoints (réplication Bernardi à l'échelle corticale) |
+| Neural manifolds | **Dim intrinsèque ≪ ambiante** + **alignabilité** inter-sujets/sessions par rotation | TwoNN + Procrustes inter-sujets |
+| Sparse vs distributed | **Kurtosis** (parcimonie vie/population) ; nb d'unités/concept ; robustesse à l'ablation | Histogramme d'activité ; courbe ablation aléatoire |
+| Compositional | **Réutilisation de directions** entre concepts (vecteurs de différence parallèles) ; additivité | Tests d'analogie vectorielle ; angles principaux entre directions concept |
+| Hierarchy | **Monotonie** complexité/échelle/RF + correspondance couche↔aire | Gradient monotone des métriques le long couches/cortex |
+| Communication subspaces | Sous-espace **inter-aires prédictif orthogonal** au sous-espace de plus grande variance locale | Régression sous-espace + angles principaux (rang réduit, non aligné) |
+| Global Workspace | **Ignition non linéaire** (broadcast tout-ou-rien) ; contenu globalement décodable *seulement après* le seuil | Manipulation attention/conscience (masquage, clignement attentionnel) ; bifurcation |
+
+**Lecture clé.** Deux signatures sont *mutuellement exclusives* et donc les plus informatives : (i) efficient (suppression non) vs predictive (suppression oui) sur stimulus prévisible ; (ii) mixed selectivity pur (CCGP bas) vs abstraction (CCGP haut) à SD égale. Ce sont les pivots expérimentaux.
+
+## VI.5 — Ce que TRIBE peut réellement tester, et ce qui exige d'autres modèles/données (Q5)
+
+| Prédiction unique | Testable dans **TRIBE** ? | Sinon, **quel modèle/donnée** ? |
+|-------------------|---------------------------|---------------------------------|
+| High-dim / loi de puissance | **Oui** (P_fus par couche, P_bold) | — |
+| Mixed selectivity (NMSI, SD) | **Oui** (P_fus) | — |
+| **Abstraction (CCGP+SD)** | **Oui — pilier** ; émergence via P_fus vs P_enc, OOD | validation : ECoG/7T humain |
+| Manifolds (dim intrinsèque, alignabilité) | **Oui** (P_fus ; alignabilité via readouts par sujet) | — |
+| Sparse/distribué | **Oui** (P_fus par couche/modalité) | — |
+| Compositionnalité | **Partiel** (risque héritage P_enc → bien séparer) | modèles à latent contrôlé |
+| Hiérarchie / gradient | **Oui** (couches P_fus ; gradient P_bold) | — |
+| Communication subspaces | **Oui** (inter-couches, → parcelles) | (cortex : connectivité dirigée, ECoG) |
+| **Intégration multimodale / fiabilité (Bayesian)** | **Oui partiel** : dégrader le SNR d'une modalité → réallocation des poids ; mais **TRIBE ne sort qu'un point**, pas une distribution | **MindEye / modèles génératifs** (sortie distributionnelle) pour l'incertitude explicite |
+| Contenu prédictif / horizon (Successor) | **Partiel** : film naturaliste ≠ espace d'états propre ; horizon mesurable mais bruité | **Neuroformer / fMRI-LM** (dynamique d'états cérébraux) ; tâches de navigation |
+| Predictive coding *architecture* (erreur vs prédiction, laminaire) | **Non** : seul le *contenu* prédictif, pas le mécanisme à unités d'erreur | **PredNet / réseaux Rao-Ballard** ; enregistrements **laminaires** (pas le BOLD) |
+| Efficient coding (ré-blanchiment selon stats d'entrée) | **Partiel** : nécessite ré-entraînement sur stats variées | données/modèles avec stats de stimulus contrôlées |
+| **Bayesian — code distributionnel complet** | **Non** : readout déterministe | modèles à sorties probabilistes |
+| **Active Inference** | **Non** : TRIBE est passif, pas de boucle action | **agents/world-models** (Dreamer, RL incarné) + comportement |
+| **Global Workspace — ignition/conscience** | **Non** : pas d'état attentionnel ni de seuil | modèles à goulot attentionnel récurrent ; paradigmes de conscience (masquage, anesthésie, MEG/EEG) |
+| Validation **causale biologique** (toute théorie) | **Non** (E3) : TRIBE ne démontre que sur lui-même | **ECoG, 7T, MEG, TMS, calcium imaging** |
+
+**Synthèse.** TRIBE est un instrument **quasi-complet pour le niveau 2 (géométrie)** et **partiel pour le niveau 1 (objectif), via le ré-entraînement de variantes d'objectif** (Étude 3). Il est **aveugle** à : l'action (active inference), la conscience/ignition (global workspace), le code distributionnel complet, et le *mécanisme* biophysique du predictive coding. **Ces angles morts sont précisément la justification d'une plateforme multi-backend** (VI.6) : chaque famille théorique réclame un type de modèle différent ; une plateforme qui n'accueille que TRIBE ne pourra jamais trancher le niveau 1.
+
+## VI.6 — La nouvelle question fondamentale qui émerge
+
+La réflexion ci-dessus déplace la question. Jusqu'ici : *« le cortex optimise-t-il un compromis expressivité/abstraction ? »* (une hypothèse à vérifier). Mais si **un objectif engendre une géométrie** (VI.1) et si **différents modèles instancient différents objectifs** (VI.5), alors on peut poser le **problème inverse** :
+
+> **NOUVELLE QUESTION — Neurosciences normatives inverses.**
+> *La géométrie des représentations corticales permet-elle d'**identifier**, de façon unique, l'objectif et les contraintes que le cortex optimise ? Autrement dit : en balayant une famille de modèles d'encodage entraînés sous des objectifs différents (prédictif/multimodal, contrastif, génératif, agentique…), peut-on inverser l'application « objectif → géométrie » et lire, dans la géométrie corticale mesurée, quel objectif + quelles contraintes la produisent — et le long du gradient, comment cet objectif effectif varie ?*
+
+Pourquoi c'est plus fort que la question précédente :
+1. **Elle retourne la logique de l'encodage.** Au lieu de demander « tel modèle prédit-il le cerveau ? » (corrélationnel, saturé), elle demande « quelle **classe d'objectifs** est compatible avec la géométrie corticale ? » — une question d'**identifiabilité** normative.
+2. **Elle exige nativement le multi-backend.** Chaque backend (TRIBE = prédictif multimodal ; MindEye = génératif/reconstruction ; Neuroformer/fMRI-LM = dynamique ; un world-model = agentique) est un **échantillon de l'espace des objectifs**. La plateforme `tribe_interp` devient l'instrument qui **balaye cet espace** et teste l'identifiabilité — ce qui justifie l'architecture générique demandée (cf. `docs/notes/architecture_generique.md`).
+3. **Elle est falsifiable et a un enjeu de fond.** Si des objectifs très différents produisent la *même* géométrie corticale (non-identifiabilité), alors « le cerveau optimise X » est **sous-déterminé par les données d'encodage** — résultat négatif majeur (limite épistémique du programme brain-encoding, dans la lignée des critiques de Conwell, Prince, Kell). Si au contraire la géométrie **contraint fortement** l'objectif, on obtient une **caractérisation normative du cortex** par inversion — résultat positif majeur.
+4. **Elle subsume le compromis expressivité/abstraction** comme *coordonnée* de l'espace géométrique à inverser, et le **gradient** comme la trajectoire de l'objectif effectif le long du cortex.
+
+**Programme révisé (intégration).** Les Études 1–5 (Partie V) restent le **socle empirique** (établir et cartographier la géométrie). La nouvelle question ajoute une **Étude 6 — Identifiabilité normative inverse** : entraîner ≥3 backends sous objectifs distincts, mesurer leurs géométries (mêmes métriques), et tester si la géométrie corticale discrimine les objectifs (classification/régression objectif→géométrie + bornes d'identifiabilité). Cible : **NeurIPS/ICLR** (méthode) puis **Nature Neuroscience/PNAS** (implication neuro). C'est la contribution la plus originale et la plus risquée — donc la plus publiable si elle aboutit.
+
+---
+
 ## Conclusion
 
 Les 15 théories ne se valent pas comme cibles pour TRIBE. **Active inference et le volet conscience du Global Workspace sont hors de portée** (système passif). Les théories **normatives** fournissent le *pourquoi* mais sont peu discriminables seules dans un encodeur. Les théories de **format géométrique** sont, elles, **directement et non-circulairement testables**, et convergent toutes vers un unique compromis — **expressivité vs abstraction** — dont la **carte hiérarchique en naturaliste multimodal n'existe pas encore pour le cortex humain**. C'est la question fondamentale du programme : non pas « interpréter TRIBE », mais utiliser TRIBE comme le seul instrument capable de produire, dans la même monnaie que l'électrophysiologie (CCGP/SD), une **prédiction cartographique testable** du principe géométrique qui organise le cortex.

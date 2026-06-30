@@ -1,6 +1,7 @@
 # Root Hydra config. Override on the CLI, e.g.:
 #   python experiments/exp003_ccgp/run.py data.n_factors=4 stats.n_perm=500
 defaults:
+  - backend: tribe
   - data: synthetic
   - model: tribe_small
   - stats: default
